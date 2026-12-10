@@ -451,15 +451,6 @@ h3 {
             font-weight: 400;
             color: $muted;
         }
-        .new-tag {
-            font-size: 0.6875rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            color: $accent-ink;
-            background: $accent;
-            border-radius: 999px;
-            padding: 2px 8px;
-        }
         &:hover {
             border-color: $accent;
             img {
