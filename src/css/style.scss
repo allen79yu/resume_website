@@ -5,10 +5,14 @@ $bg: #0b0b0a;
 $surface: #161513;
 $surface-2: #1f1e1b;
 $ink: #f4f2ef;
-$muted: #8c8a85;
+$body: #cfccc2;
+$muted: #a9a59a;
 $muted-dim: #5c5a56;
+$accent: #e3a72f;
+$accent-ink: #141310;
 $white: #ffffff;
 $black: #000000;
+$hairline: rgba(244, 242, 239, 0.14);
 
 $font: "Work Sans", "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", "微軟正黑體", sans-serif;
 
@@ -101,9 +105,21 @@ h3 {
     margin: 0 0 56px;
     text-align: left;
     @include reveal;
+    &::after {
+        content: ".";
+        color: $accent;
+    }
 }
 
-/* Main Menu */
+/* Anchored sections sit below the fixed header. */
+.about-section,
+.skill-section,
+.portfolio-grid-section,
+.contact-section {
+    scroll-margin-top: 72px;
+}
+
+/* Main Menu — frosted glass so scrolling content never shows through. */
 #main-menu {
     height: 50px;
     z-index: 10000;
@@ -113,10 +129,35 @@ h3 {
         left: 0;
         top: 0;
         padding: 0 5%;
-        background-color: rgba(11, 11, 10, 0.86);
+        background-color: rgba(11, 11, 10, 0.82);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.3s $ease;
+        &.scrolled {
+            border-bottom-color: $hairline;
+        }
         .wrap {
             width: 100%;
             position: relative;
+        }
+    }
+}
+.main-nav {
+    float: left;
+    margin-left: 36px;
+    a {
+        display: inline-block;
+        padding: 0 12px;
+        line-height: 50px;
+        font-size: $step-small;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: $muted;
+        transition: color 0.3s $ease;
+        &:hover {
+            color: $accent;
         }
     }
 }
@@ -178,12 +219,34 @@ h3 {
         animation: none;
     }
 }
-#slogan {
+.hero-content {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 64px;
+    bottom: 56px;
     padding: 0 5%;
+    z-index: 2;
+}
+.hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    font-size: $step-small;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $body;
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 28px;
+        height: 2px;
+        background: $accent;
+    }
+}
+#slogan {
+    position: static;
+    padding: 0;
     font-size: $step-giant;
     font-weight: 300;
     letter-spacing: -0.04em;
@@ -191,19 +254,76 @@ h3 {
     text-transform: lowercase;
     color: $ink;
     white-space: nowrap;
-    z-index: 2;
+}
+.hero-sub {
+    max-width: 560px;
+    margin: 20px 0 0;
+    line-height: 1.7;
+    font-size: $step-body;
+    color: $body;
+    strong {
+        color: $accent;
+        font-weight: 500;
+    }
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+.btn-solid,
+.btn-outline,
+.btn-accent {
+    display: inline-block;
+    padding: 12px 26px;
+    font-size: $step-small;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background-color 0.3s $ease, color 0.3s $ease, border-color 0.3s $ease;
+    cursor: pointer;
+}
+.btn-solid {
+    background: $white;
+    color: $black;
+    border: 1px solid $white;
+    &:hover {
+        background: $accent;
+        border-color: $accent;
+    }
+}
+.btn-outline {
+    background: transparent;
+    color: $ink;
+    border: 1px solid rgba(244, 242, 239, 0.55);
+    &:hover {
+        border-color: $accent;
+        color: $accent;
+    }
+}
+.btn-accent {
+    background: $accent;
+    color: $accent-ink;
+    border: 1px solid $accent;
+    font-weight: 500;
+    &:hover {
+        background: $white;
+        border-color: $white;
+    }
 }
 #scroll-down {
     position: absolute;
     bottom: 15px;
-    width: 24px;
-    height: 24px;
     left: 50%;
     margin: 0 0 0 -12px;
+    width: 24px;
+    height: 24px;
     background: url("../img/chevron-down.svg") no-repeat center;
     background-size: 24px;
     z-index: 2;
     opacity: 0.7;
+    font-size: 0;
     animation: bob 2.4s ease-in-out infinite;
 }
 @keyframes bob {
@@ -266,7 +386,7 @@ h3 {
     p {
         line-height: 1.7;
         font-size: $step-body;
-        color: $muted;
+        color: $body;
         a {
             color: $ink;
             text-decoration: underline;
@@ -275,13 +395,13 @@ h3 {
 }
 
 /* ==========================================================================
-   Skills
+   Skills — tag-style chips, no self-scored progress bars
    ========================================================================== */
 .skills {
     h3 {
         line-height: 1;
         padding: 0 0 20px;
-        margin: 72px 0 24px;
+        margin: 72px 0 8px;
         font-size: $step-lead;
         font-weight: 400;
         color: $ink;
@@ -290,94 +410,57 @@ h3 {
             display: inline-block;
             width: 28px;
             height: 2px;
-            background: $white;
+            background: $accent;
             margin-right: 16px;
             vertical-align: middle;
         }
     }
-    .skill-item {
-        margin: 0 0 18px;
-        position: relative;
-        float: left;
-        padding: 18px 0;
-        // Fixed slots instead of floats: icon on the left spanning two rows,
-        // name above bar on the right — so every bar starts at the same x/y
-        // no matter how long the skill name is.
-        display: grid;
-        grid-template-columns: 56px 1fr;
-        grid-template-rows: auto auto;
-        column-gap: 16px;
-        row-gap: 10px;
+    .skills-sub {
+        margin: 0 0 24px;
+        font-size: $step-small;
+        color: $muted;
+    }
+    .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+    .skill-chip {
+        display: inline-flex;
         align-items: center;
-        transition: background-color 0.3s $ease, opacity 0.7s $ease, transform 0.7s $ease;
+        gap: 8px;
+        padding: 10px 16px;
+        border: 1px solid $hairline;
+        border-radius: 999px;
+        font-size: $step-body;
+        font-weight: 500;
+        color: $ink;
+        background: transparent;
+        transition: border-color 0.3s $ease, background-color 0.3s $ease, opacity 0.7s $ease, transform 0.7s $ease;
         @include reveal;
-        .clear {
-            display: none;
-        }
-        h4 {
-            grid-column: 2;
-            grid-row: 1;
-            align-self: end;
-            margin: 0;
-            line-height: 1.2;
-            white-space: nowrap;
-            font-size: $step-body;
-            font-weight: 500;
-            color: $ink;
-        }
         img {
-            grid-column: 1;
-            grid-row: 1 / span 2;
-            display: block;
-            width: 56px;
-            height: 56px;
+            width: 22px;
+            height: 22px;
             object-fit: contain;
             @include grayscale-reveal;
         }
-        .level-bar {
-            grid-column: 2;
-            grid-row: 2;
-            align-self: start;
+        em {
+            font-style: normal;
+            font-size: $step-small;
+            font-weight: 400;
+            color: $muted;
         }
         &:hover {
-            background-color: $surface;
+            border-color: $accent;
             img {
                 filter: grayscale(0) contrast(1) brightness(1);
             }
         }
     }
-}
-
-.level-bar {
-    width: 100px;
-    height: 2px;
-    margin: 0;
-    background-color: $surface-2;
-    .bar {
-        height: 2px;
-        width: 0;
-        background-color: $muted;
-        transition: width 1s $ease 0.15s;
-    }
-    .skill-item.in-view & {
-        .bar-20 {
-            width: 20px;
-        }
-        .bar-40 {
-            width: 40px;
-        }
-        .bar-60 {
-            width: 60px;
-        }
-        .bar-80 {
-            width: 80px;
-        }
-        .bar-100 {
-            width: 100px;
-        }
-    }
-    .skill-item:hover & .bar {
-        background-color: $white;
+    .skill-list--early .skill-chip {
+        opacity: 0.6;
+        border-style: dashed;
     }
 }
 
@@ -413,8 +496,11 @@ h3 {
         width: 100%;
         height: 220px;
         overflow: hidden;
-        background-color: $surface;
-        @include grayscale-reveal;
+        // Lighter ground so dark thumbnails (and the SongHub video's first
+        // frame) don't read as a broken or blank image while loading.
+        background-color: #2a2825;
+        filter: grayscale(1) contrast(1.02) brightness(1);
+        transition: filter 0.6s $ease;
         &::after {
             content: "";
             position: absolute;
@@ -423,6 +509,24 @@ h3 {
             background: url("../img/browser-frame.svg") no-repeat top left;
             background-size: 100% auto;
             opacity: 0.55;
+        }
+        .work-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 2;
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            letter-spacing: 0.06em;
+            color: $ink;
+            background: rgba(11, 11, 10, 0.78);
+            border: 1px solid $hairline;
+            border-radius: 999px;
+        }
+        .work-badge--amber {
+            color: $accent-ink;
+            background: $accent;
+            border-color: $accent;
         }
         .hover-overlay {
             background: rgba(11, 11, 10, 0.82);
@@ -508,11 +612,123 @@ h3 {
         p {
             line-height: 1.7;
             padding: 0;
-            color: $muted;
+            color: $body;
             font-size: $step-body;
             a {
                 color: $ink;
                 text-decoration: underline;
+            }
+        }
+        .work-meta {
+            margin: 20px 0 0;
+            div {
+                display: flex;
+                gap: 12px;
+                margin-bottom: 8px;
+                line-height: 1.6;
+                font-size: $step-small;
+            }
+            dt {
+                flex: 0 0 64px;
+                font-weight: 500;
+                color: $accent;
+            }
+            dd {
+                margin: 0;
+                color: $body;
+            }
+        }
+        .work-visit {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: $step-small;
+            letter-spacing: 0.08em;
+            color: $accent;
+            text-decoration: none;
+            border-bottom: 1px solid $accent;
+            padding-bottom: 2px;
+        }
+        .work-status {
+            margin-top: 16px;
+            font-size: $step-small;
+            color: $muted;
+        }
+    }
+}
+
+/* ==========================================================================
+   Contact section — panel with email, copy button, CV download, links
+   ========================================================================== */
+.contact-section {
+    padding-top: 140px;
+}
+.contact-panel {
+    border: 1px solid $hairline;
+    border-radius: 4px;
+    padding: 48px 40px;
+    background: $surface;
+    @include reveal;
+    h3 {
+        margin: 0 0 16px;
+        font-size: $step-lead;
+        font-weight: 400;
+        line-height: 1.5;
+        color: $ink;
+    }
+    > p {
+        line-height: 1.7;
+        font-size: $step-body;
+        color: $body;
+        max-width: 560px;
+    }
+}
+.contact-email {
+    margin: 24px 0 0;
+    a {
+        font-size: $step-lead;
+        font-weight: 500;
+        color: $ink;
+        text-decoration: none;
+        border-bottom: 1px solid $accent;
+        padding-bottom: 2px;
+        &:hover {
+            color: $accent;
+        }
+    }
+}
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+.contact-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px 24px;
+    margin: 40px 0 0;
+    padding-top: 32px;
+    border-top: 1px solid $hairline;
+    div {
+        line-height: 1.6;
+    }
+    dt {
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+        color: $accent;
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+    dd {
+        margin: 0;
+        font-size: $step-small;
+        color: $body;
+        a {
+            color: $body;
+            text-decoration: none;
+            &:hover {
+                color: $accent;
             }
         }
     }
@@ -582,34 +798,6 @@ h3 {
         opacity: 0.7;
     }
 }
-.cv-dl a {
-    position: fixed;
-    display: block;
-    font-size: 0;
-    width: 56px;
-    height: 56px;
-    bottom: 32px;
-    right: 24px;
-    border-radius: 50%;
-    background: $white;
-    transition: transform 0.3s $ease;
-    z-index: 100;
-    &::before {
-        content: "CV";
-        display: block;
-        width: 100%;
-        height: 100%;
-        line-height: 56px;
-        text-align: center;
-        font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: $black;
-    }
-    &:hover {
-        transform: scale(1.08);
-    }
-}
 
 /* ==========================================================================
    Grain overlay — tactile texture on the dark ground
@@ -647,31 +835,14 @@ body::after {
     #slogan {
         bottom: 48px;
     }
-    // Narrow screens: stack icon / name / bar in one centred column.
-    .skills .skill-item {
-        grid-template-columns: 1fr;
-        grid-template-rows: 56px auto auto;
-        justify-items: center;
-        text-align: center;
-        img,
-        h4,
-        .level-bar {
-            grid-column: 1;
-        }
-        img {
-            grid-row: 1;
-        }
-        h4 {
-            grid-row: 2;
-            margin-top: 4px;
-        }
-        .level-bar {
-            grid-row: 3;
-        }
+    .hero-content {
+        bottom: 48px;
     }
-    .cv-dl a {
-        bottom: 20px;
-        right: 16px;
+    .hero-sub {
+        max-width: 480px;
+    }
+    .contact-panel {
+        padding: 32px 24px;
     }
 }
 @media (max-width: 768px) {
@@ -679,8 +850,26 @@ body::after {
     .contact-nav {
         display: none !important;
     }
+    .main-nav {
+        margin-left: 16px;
+        a {
+            padding: 0 7px;
+            letter-spacing: 0.08em;
+        }
+    }
     #slogan {
         font-size: unquote("clamp(2.25rem, 1.6rem + 8vw, 3.75rem)");
         padding-right: 100px;
+    }
+    .hero-sub {
+        font-size: $step-small;
+    }
+}
+@media (max-width: 640px) {
+    .contact-circle {
+        display: none;
+    }
+    .main-nav {
+        margin-left: 12px;
     }
 }

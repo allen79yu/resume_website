@@ -4,13 +4,14 @@
 <head>
 	<meta property="og:site_name" content="ALLEN YU | Resume Site" />
 	<meta property="og:image" content="${require(`./img/huru.jpg`)}" />
-	<meta property="og:title" content="ALLEN YU | Resume Site" />
+	<meta property="og:title" content="Allen Yu — Front-End Developer" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://allen79yu.github.io/resume_website/" />
-	<meta property="og:description" content="我是一個熱愛前端領域技術的開發者，著迷於開發美妙體驗的使用者介面，沉醉於程式碼的優雅。 對於更新迭代速度驚人的前端技術感到興奮。" />
+	<meta property="og:description" content="Allen Yu — Front-End Developer in Taipei. React / Next.js / Vue, performance tuning & SEO." />
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>ALLEN YU | Resume Site</title>
+	<meta name="description" content="Allen Yu — Front-End Developer in Taipei. React / Next.js / Vue, performance tuning & SEO.">
+	<title>Allen Yu — Front-End Developer</title>
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +19,18 @@
 
 </head>
 
-<body>
+<body id="top">
 	<div id="main-menu" class="fixed">
 		<div class="wrap">
 			<h1>
-				<a id="logo" href="index.html">Allen Yu</a>
+				<a id="logo" href="#top">Allen Yu</a>
 			</h1>
+			<nav class="main-nav" aria-label="主要導覽">
+				<a href="#about">About</a>
+				<a href="#skills">Skills</a>
+				<a href="#portfolio">Portfolio</a>
+				<a href="#contact">Contact</a>
+			</nav>
 			<div class="contact-circle">
 				<div class="icon-container">
 					<a href="https://www.facebook.com/allen.yu.965" target="_blank" class="contact-icon"
@@ -50,10 +57,18 @@
 	</div>
 	<div class="kv-section">
 		<div id="hero-mask"></div>
-		<div id="slogan">
-			I AM ALLEN
+		<div class="hero-content">
+			<p class="hero-eyebrow">Front-End Developer · Taipei</p>
+			<div id="slogan">
+				I AM ALLEN
+			</div>
+			<p class="hero-sub">我是 Allen Yu，專注於 <strong>React / Next.js 與 Vue</strong> 的前端工程師，著迷於流暢的使用者體驗，也在意網站的效能與 SEO —— 把介面做美，也把速度做快。</p>
+			<div class="hero-actions">
+				<a class="btn-solid" href="#portfolio">看作品</a>
+				<a class="btn-outline" href="#contact">聯絡我</a>
+			</div>
 		</div>
-		<div id="scroll-down"></div>
+		<a id="scroll-down" href="#about" aria-label="往下捲動到 About">Scroll</a>
 		<picture>
 			<source media="(max-aspect-ratio: 1/1)" srcset="${require('./img/hero-longboard-portrait.jpg')}" />
 			<img id="hero-image" src="./img/hero-longboard-landscape.jpg" alt="" aria-hidden="true" />
@@ -61,7 +76,7 @@
 	</div>
 	<div class="wrap">
 		<div class="clear"></div>
-		<div class="about-section">
+		<div class="about-section" id="about">
 			<h2 id="about-title" class="title">About</h2>
 			<div class="about col-lg-12 col-md-12">
 				<div class="path-block col-lg-4 col-md-4">
@@ -72,10 +87,8 @@
 				<div class="description-block col-lg-8 col-md-8">
 					<div class="abouts">
 						<h3>Profile</h3>
-						<p>我是一個熱愛前端領域技術的開發者，著迷於開發美妙體驗的使用者介面，沉醉於程式碼的優雅。 對於更新迭代速度驚人的前端技術感到興奮，樂於嘗試新的解決方案。從校園課堂作業到小型專案，
-							一路來到接案、實習、職場的路程，希望未來與更多高手切磋，不只前端甚至繼續探索其他WEB技術領域!
-							除了前端，我同時是個熱愛籃球、長板、電吉他的人。
-						</p>
+						<p>我是 Allen Yu，2018 年起在 Yahoo 擔任前端工程師，過去做過 NPO 網站、品牌活動頁、跨平台 App Webview 與資訊平台，擅長把設計稿落實成快速、好維護、對搜尋引擎友善的網站。</p>
+						<p>專案中專注的兩件事：一是現代框架開發（React / Next.js、Vue），二是網站效能優化與 SEO —— 從 Core Web Vitals 到語意化結構，讓作品不只好看，也真的跑得快、找得到。課堂作業、接案、實習到職場一路走來，我依然著迷於優雅的程式碼與美妙的使用者體驗。工作之外，我同時是個熱愛籃球、長板、電吉他的人。</p>
 					</div>
 					<div class="abouts">
 						<h3>Education</h3>
@@ -93,141 +106,58 @@
 					</div>
 					<div class="abouts">
 						<h3>Research Fields</h3>
-						<p>碩士論文題目為「整合社群網站資訊與情緒標籤於音樂推薦系統之研究」，主要透過使用者的facebook 資料進行分析並結合情緒標籤分析音樂曲風特性，建置音樂推薦系統。論文發表於MISNC2015與KMO
-							2016國際研討會。
+						<p>碩士論文題目為「整合社群網站資訊與情緒標籤於音樂推薦系統之研究」，主要透過使用者的 Facebook 資料進行分析並結合情緒標籤分析音樂曲風特性，建置音樂推薦系統。論文發表於 MISNC 2015 與 KMO 2016 國際研討會。
 						</p>
 					</div>
 				</div>
 			</div>
 		</div>
 		<div class="clear"></div>
-		<div class="skill-section">
+		<div class="skill-section" id="skills">
 			<h2 id="skills-title" class="title">Skills</h2>
 			<div class="skills col-lg-12 col-md-12">
-				<h3>程式語言</h3>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_html.png" alt="">
-					<h4>HTML</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
+				<h3>核心技術</h3>
+				<p class="skills-sub">目前專案主力，日常使用</p>
+				<div class="skill-list">
+					<span class="skill-chip"><img src="./img/skill_icons/icons_react.js.png" alt="">React.js <em>日常使用</em></span>
+					<span class="skill-chip">Next.js</span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_vue.png" alt="">Vue.js <em>日常使用</em></span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_js.png" alt="">JavaScript <em>日常使用</em></span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_html.png" alt="">HTML <em>日常使用</em></span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_css.png" alt="">CSS / SASS <em>日常使用</em></span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_firebase.png" alt="">Firebase <em>有專案經驗</em></span>
 				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_css.png" alt="">
-					<h4>CSS</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_js.png" alt="">
-					<h4>Javascript</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_php.png" alt="">
-					<h4>PHP</h4>
-					<div class="level-bar">
-						<div class="bar bar-60"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="clear"></div>
 			</div>
 			<div class="skills col-lg-12 col-md-12">
-				<h3>函式庫 & 框架</h3>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_jquery.png" alt="">
-					<h4>jQuery</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
+				<h3>效能與能見度</h3>
+				<p class="skills-sub">這次改版加入的專長</p>
+				<div class="skill-list">
+					<span class="skill-chip">Performance Tuning</span>
+					<span class="skill-chip">SEO</span>
 				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_bootstrap.png" alt="">
-					<h4>Bootstrap</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_sass.png" alt="">
-					<h4>SASS</h4>
-					<div class="level-bar">
-						<div class="bar bar-60"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_vue.png" alt="">
-					<h4>Vue.js</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_react.js.png" alt="">
-					<h4>React.js</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="clear"></div>
 			</div>
 			<div class="skills col-lg-12 col-md-12">
-				<h3>其他</h3>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_firebase.png" alt="">
-					<h4>firebase</h4>
-					<div class="level-bar">
-						<div class="bar bar-60"></div>
-					</div>
-					<div class="clear"></div>
+				<h3>早期技能</h3>
+				<p class="skills-sub">早期專案使用，現已較少接觸</p>
+				<div class="skill-list skill-list--early">
+					<span class="skill-chip"><img src="./img/skill_icons/icons_jquery.png" alt="">jQuery</span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_bootstrap.png" alt="">Bootstrap</span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_php.png" alt="">PHP</span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_drupal.png" alt="">Drupal</span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_unity.png" alt="">Unity</span>
+					<span class="skill-chip"><img src="./img/skill_icons/icons_photoshop.png" alt="">Photoshop</span>
 				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_drupal.png" alt="">
-					<h4>Drupal</h4>
-					<div class="level-bar">
-						<div class="bar bar-80"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_unity.png" alt="">
-					<h4>Unity</h4>
-					<div class="level-bar">
-						<div class="bar bar-60"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="skill-item col-lg-3 col-md-3 col-sm-4 col-xs-6">
-					<img src="./img/skill_icons/icons_photoshop.png" alt="">
-					<h4>Photoshop</h4>
-					<div class="level-bar">
-						<div class="bar bar-60"></div>
-					</div>
-					<div class="clear"></div>
-				</div>
-				<div class="clear"></div>
 			</div>
 		</div>
 		<div class="clear"></div>
-		<div class="portfolio-grid-section">
+		<div class="portfolio-grid-section" id="portfolio">
 			<h2 id="portfolio-title" class="title">Portfolio</h2>
 			<div class="portfolio-grid">
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
 				<a href="https://songhub.netlify.app" target="_blank">
 					<div class="portfolio-image">
-						<video autoplay loop muted playsinline src="./videos/songhub.mov"></video>
+						<span class="work-badge">Side Project</span>
+						<video autoplay loop muted playsinline poster="${require('./img/songhub.jpg')}" src="./videos/songhub.mov"></video>
 						<div class="hover-overlay">
 							<h3>SongHub</h3>
 							<p>VISIT</p>
@@ -236,12 +166,18 @@
 				</a>
 				<div class="portfolio-brief">
 					<h3>SongHub</h3>
-					<p>與朋友們發想實作的side project，songhub是一個點歌chatbot，可以透過line指令讓多人共同點歌，一起聽音樂。有點歌、插歌、切歌多種指令可以使用。</p>
+					<p>與朋友們發想實作的 side project。SongHub 是一個點歌 chatbot，可以透過 LINE 指令讓多人共同點歌、一起聽音樂，有點歌、插歌、切歌多種指令可以使用。</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>LINE 點歌 Chatbot，多人共同點歌</dd></div>
+						<div><dt>形式</dt><dd>與朋友共同發想實作的 Side Project</dd></div>
+					</dl>
+					<a class="work-visit" href="https://songhub.netlify.app" target="_blank">VISIT →</a>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
 				<a href="http://www.tidf.org.tw/" target="_blank">
 					<div class="portfolio-image tidf">
+						<span class="work-badge">實習專案</span>
 						<div class="hover-overlay">
 							<h3>台灣國際紀錄片影展</h3>
 							<p>VISIT</p>
@@ -250,14 +186,19 @@
 				</a>
 				<div class="portfolio-brief">
 					<h3>台灣國際紀錄片影展</h3>
-					<p>於
-						<a href="http://www.netivism.com.tw">網絡行動科技 Netivism</a>
-						實習時所參與的專案。影展由雙年展改為年年展，因此欲建立可長期使用的網站，擁有消息公布與影片放映個人活動行事曆等功能。</p>
+					<p>於網絡行動科技 Netivism 實習時所參與的專案。影展由雙年展改為年年展，因此欲建立可長期使用的網站，擁有消息公布與影片放映、個人活動行事曆等功能。</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>影展官網建置：消息公布、影片放映、活動行事曆</dd></div>
+						<div><dt>形式</dt><dd>網絡行動科技實習期間參與</dd></div>
+					</dl>
+					<a class="work-visit" href="http://www.tidf.org.tw/" target="_blank">VISIT →</a>
+					<p class="work-status">註：連結為現行網站，現行版本已大幅更新（當年參與的版本與現行版本不同，舊版並未下線）。</p>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
 				<a href="https://storage.cell.wine/app_index" target="_blank">
 					<div class="portfolio-image cellwine-marketplace">
+						<span class="work-badge">App Webview</span>
 						<div class="hover-overlay">
 							<h3>CellWine Marketplace
 								<br>(需下載App)</h3>
@@ -267,26 +208,32 @@
 				</a>
 				<div class="portfolio-brief">
 					<h3>CellWine Marketplace</h3>
-					<p>CellWine App中的Webview專案，運用Vue.js搭建，與App交換資料，快速完成跨平台的葡萄酒詢價媒合平台。</p>
+					<p>CellWine App 中的 Webview 專案，運用 Vue.js 搭建，與 App 交換資料，快速完成跨平台的葡萄酒詢價媒合平台。</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>App 內 Webview 詢價媒合平台</dd></div>
+						<div><dt>技術</dt><dd>Vue.js，與 App 端資料交換</dd></div>
+					</dl>
+					<a class="work-visit" href="https://storage.cell.wine/app_index" target="_blank">VISIT →</a>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-				<a href="http://www.logistics.org.tw/logFundaPlatform/index" target="_blank">
-					<div class="portfolio-image tt-tt">
-						<div class="hover-overlay">
-							<h3>國際物流碁磐資訊平台</h3>
-							<p>VISIT</p>
-						</div>
-					</div>
-				</a>
+				<div class="portfolio-image tt-tt">
+					<span class="work-badge work-badge--amber">已下線 · 僅留截圖</span>
+				</div>
 				<div class="portfolio-brief">
 					<h3>國際物流碁磐資訊平台</h3>
-					<p>查詢海空運物流資訊平台，負責版面開發運用jQuery搭配webpack打包，交給搭配工程師完成資料Binding與後端整合。</p>
+					<p>查詢海空運物流資訊平台，負責版面開發，運用 jQuery 搭配 webpack 打包，交給搭配工程師完成資料 Binding 與後端整合。</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>海空運物流資訊查詢平台版面開發</dd></div>
+						<div><dt>技術</dt><dd>jQuery、webpack 打包</dd></div>
+					</dl>
+					<p class="work-status">原站已下線（連結失效），僅保留截圖與說明。</p>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
 				<a href="http://www.cet-taiwan.org/" target="_blank">
 					<div class="portfolio-image cet">
+						<span class="work-badge">NPO 新站專案</span>
 						<div class="hover-overlay">
 							<h3>地球公民基金會</h3>
 							<p>VISIT</p>
@@ -296,22 +243,35 @@
 				<div class="portfolio-brief">
 					<h3>地球公民基金會</h3>
 					<p>
-						地球公民基金會為專注於環境環保議題的NPO組織。網站為新站專案，我負責將舊網站的資料整合匯出，並建立新的網站。配合視覺設計，新網站首頁設計為Metro風格的RWD網頁。
+						地球公民基金會為專注於環境環保議題的 NPO 組織。網站為新站專案，我負責將舊網站的資料整合匯出，並建立新的網站。配合視覺設計，新網站首頁設計為 Metro 風格的 RWD 網頁。
 					</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>舊站資料整合匯出、新站建置</dd></div>
+						<div><dt>技術</dt><dd>Metro 風格 RWD 首頁</dd></div>
+					</dl>
+					<a class="work-visit" href="http://www.cet-taiwan.org/" target="_blank">VISIT →</a>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-				<div class="portfolio-image hennessy"></div>
+				<div class="portfolio-image hennessy">
+					<span class="work-badge work-badge--amber">活動結束 · 僅留截圖</span>
+				</div>
 				<div class="portfolio-brief">
 					<h3>軒尼詩2017限定活動網站</h3>
 					<p>
-						2017年限定版商品活動宣傳網站，介紹商品設計理念以及串接商品預訂的功能，與視覺設計師配合完成。
+						2017 年限定版商品活動宣傳網站，介紹商品設計理念以及串接商品預訂的功能，與視覺設計師配合完成。
 					</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>限定商品活動宣傳站、商品預訂串接</dd></div>
+						<div><dt>形式</dt><dd>與視覺設計師配合完成</dd></div>
+					</dl>
+					<p class="work-status">活動期間限定網站，已結束下線，僅保留截圖與說明。</p>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
 				<a href="http://www.taiwanaid.org/" target="_blank">
 					<div class="portfolio-image aid">
+						<span class="work-badge">NPO</span>
 						<div class="hover-overlay">
 							<h3>台灣海外援助發展聯盟</h3>
 							<p>VISIT</p>
@@ -321,40 +281,71 @@
 				<div class="portfolio-brief">
 					<h3>台灣海外援助發展聯盟</h3>
 					<p>
-						台灣海外援助聯盟為專注於海外慈善專案的NPO組織。網頁中不少地方透過串接google map作為呈現方式，展現世界各地都有正在執行的慈善專案需要幫助。
+						台灣海外援助聯盟為專注於海外慈善專案的 NPO 組織。網頁中不少地方透過串接 Google Map 作為呈現方式，展現世界各地都有正在執行的慈善專案需要幫助。
 					</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>慈善專案地圖呈現網站</dd></div>
+						<div><dt>技術</dt><dd>串接 Google Map</dd></div>
+					</dl>
+					<a class="work-visit" href="http://www.taiwanaid.org/" target="_blank">VISIT →</a>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-				<div class="portfolio-image im"></div>
+				<div class="portfolio-image im">
+					<span class="work-badge work-badge--amber">現行網站已再改版</span>
+				</div>
 				<div class="portfolio-brief">
 					<h3>國立高雄大學資訊管理學系</h3>
-					<p>從網站建置到視覺設計皆親自執行，同時必須匯入舊有資料進行更新。除了前端頁面後台也新增了一些功能，方便匯出系所相關資料，以便系所評鑑時可用。(現行網頁已經再度更新)</p>
+					<p>從網站建置到視覺設計皆親自執行，同時必須匯入舊有資料進行更新。除了前端頁面，後台也新增了一些功能，方便匯出系所相關資料，以便系所評鑑時可用。</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>系所網站建置與視覺設計、舊資料匯入</dd></div>
+						<div><dt>技術</dt><dd>前端頁面＋後台資料匯出功能</dd></div>
+					</dl>
+					<p class="work-status">現行網頁已經再度更新，此為當年版本截圖。</p>
 				</div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
-				<div class="portfolio-image gtk"></div>
+				<div class="portfolio-image gtk">
+					<span class="work-badge work-badge--amber">僅留截圖</span>
+				</div>
 				<div class="portfolio-brief">
 					<h3>貴子坑水土保持教學園區</h3>
 					<p>
-						貴子坑為北投的環境生態園區，由大地工程處發包，建置網頁以利資訊公布。網站以綠意盎然及童趣的視覺設計為主軸，功能簡易可清楚獲得該園區相關活動消息。
+						貴子坑為北投的環境生態園區，由大地工程處發包，建置網頁以利資訊公布。網站以綠意盎然及童趣的視覺設計為主軸，功能簡易，可清楚獲得該園區相關活動消息。
 					</p>
+					<dl class="work-meta">
+						<div><dt>做了什麼</dt><dd>園區資訊公布網站建置</dd></div>
+						<div><dt>形式</dt><dd>大地工程處發包專案</dd></div>
+					</dl>
+					<p class="work-status">僅保留截圖與說明。</p>
 				</div>
 			</div>
 			</div>
 		</div>
-		<div class="contact-nav">
-			<img src="./img/chevron-down.svg" alt="" />
-		</div>
-		<div class="cv-dl">
-			<a href="https://www.cakeresume.com/s--NhXj1STv4Ll1RaVfCAsXlg--/airbk24" target="__blank">Download CV!</a>
+		<div class="contact-section" id="contact">
+			<h2 class="title">Contact</h2>
+			<div class="contact-panel">
+				<h3>有前端職缺或合作想法？<br>歡迎聯繫。</h3>
+				<p>我目前位於台北，主要透過 Email 聯繫，點下方按鈕即可複製信箱，或直接寫信給我。</p>
+				<p class="contact-email"><a href="mailto:allen79yu@gmail.com?Subject=Hello%20Allen">allen79yu@gmail.com</a></p>
+				<div class="contact-actions">
+					<button type="button" class="btn-accent" id="copy-email">複製 Email</button>
+					<a class="btn-outline" href="https://www.cakeresume.com/s--NhXj1STv4Ll1RaVfCAsXlg--/airbk24" target="__blank">Download CV!</a>
+				</div>
+				<dl class="contact-links">
+					<div><dt>LOCATION</dt><dd>台北，Taiwan</dd></div>
+					<div><dt>LINKEDIN</dt><dd><a href="https://tw.linkedin.com/in/allen79yu" target="_blank">allen79yu</a></dd></div>
+					<div><dt>GITHUB</dt><dd><a href="https://github.com/allen79yu" target="_blank">allen79yu</a></dd></div>
+					<div><dt>FACEBOOK</dt><dd><a href="https://www.facebook.com/allen.yu.965" target="_blank">allen.yu.965</a></dd></div>
+				</dl>
+			</div>
 		</div>
 	</div>
 	<div class="projects-images col-lg-12 col-md-12">
 
 	</div>
 	<div class="contact col-lg-12 col-md-12">
-		<h4>©<span id="copyright-year">2026</span> Allen Yu</h4>
+		<h4>©<span id="copyright-year">2026</span> Allen Yu — Front-End Developer, Taipei</h4>
 	</div>
 </body>
 
