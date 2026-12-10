@@ -7,7 +7,7 @@ import "../css/style.scss";
  */
 function initReveal() {
     const targets = document.querySelectorAll(
-        ".title, .path-block, .abouts, .skill-item, .portfolio-grid > [class*='col-'], .contact h4"
+        ".title, .path-block, .abouts, .skill-chip, .portfolio-grid > [class*='col-'], .contact-panel, .contact h4"
     );
 
     if (!("IntersectionObserver" in window)) {
@@ -34,10 +34,48 @@ function initReveal() {
 function initStagger() {
     const groups = document.querySelectorAll(".skills, .portfolio-grid-section");
     groups.forEach((group) => {
-        const items = group.querySelectorAll(".skill-item, [class*='col-']");
+        const items = group.querySelectorAll(".skill-chip, [class*='col-']");
         items.forEach((item, i) => {
             item.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
         });
+    });
+}
+
+/** Shows the header hairline once the page has scrolled. */
+function initHeaderScroll() {
+    const menu = document.getElementById("main-menu");
+    if (!menu) {
+        return;
+    }
+    const onScroll = () => {
+        menu.classList.toggle("scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+}
+
+/** Copies the email address, with a manual fallback. */
+function initCopyEmail() {
+    const button = document.getElementById("copy-email");
+    if (!button) {
+        return;
+    }
+    const email = "allen79yu@gmail.com";
+    button.addEventListener("click", () => {
+        const done = () => {
+            const original = button.textContent;
+            button.textContent = "已複製 ✓";
+            window.setTimeout(() => {
+                button.textContent = original;
+            }, 2600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, () => {
+                window.prompt("請手動複製：", email);
+            });
+        } else {
+            window.prompt("請手動複製：", email);
+        }
     });
 }
 
@@ -53,4 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initCopyrightYear();
     initStagger();
     initReveal();
+    initHeaderScroll();
+    initCopyEmail();
 });
